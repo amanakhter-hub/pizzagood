@@ -152,8 +152,7 @@ export default function GoodnessPizzaApp() {
   const updateQuantity = (id: string, size: Size, delta: number) => {
     setCart(prev => prev.map(item => {
       if (item.id === id && item.size === size) {
-        const newQty = item.quantity + delta;
-        return newQty > 0 ? { ...item, quantity: newQty } : item;
+        return { ...item, quantity: item.quantity + delta };
       }
       return item;
     }).filter(item => item.quantity > 0));
@@ -237,7 +236,7 @@ export default function GoodnessPizzaApp() {
               <button onClick={() => setIsCartOpen(true)} className="relative p-2">
                 <ShoppingCart className="w-6 h-6 text-orange-400" />
                 {cartItemCount > 0 && (
-                  <span className="absolute 0 right-0 bg-red-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                     {cartItemCount}
                   </span>
                 )}
@@ -653,7 +652,7 @@ export default function GoodnessPizzaApp() {
                     </div>
 
                     {/* Checkout Form */}
-                    <div className="bg-zinc-950 p-5 rounded-xl border border-zinc-800 space-y-4">
+                    <form id="checkout-form" onSubmit={handleOrderWhatsApp} className="bg-zinc-950 p-5 rounded-xl border border-zinc-800 space-y-4">
                       <h4 className="font-semibold mb-2">Delivery Details</h4>
                       <input 
                         type="text" 
@@ -689,7 +688,7 @@ export default function GoodnessPizzaApp() {
                         className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-red-500 transition-colors resize-none"
                         required
                       ></textarea>
-                    </div>
+                    </form>
                   </div>
                 )}
               </div>
@@ -697,8 +696,9 @@ export default function GoodnessPizzaApp() {
               {/* Footer Actions */}
               <div className="p-6 border-t border-zinc-800 bg-zinc-900">
                 <button 
-                  onClick={handleOrderWhatsApp}
-                  disabled={cart.length === 0 || !userDetails.name || !userDetails.phone || !userDetails.address}
+                  type="submit"
+                  form="checkout-form"
+                  disabled={cart.length === 0 || !userDetails.name || !userDetails.phone || !userDetails.whatsapp || !userDetails.address}
                   className="w-full py-4 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" className="w-6 h-6" />
